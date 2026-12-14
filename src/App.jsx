@@ -110,16 +110,9 @@ export default function App() {
   const [menu, setMenu] = useState(false)
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && setMenu(false)
-    const wide = matchMedia('(min-width: 761px)')
-    const onWide = () => wide.matches && setMenu(false)
     addEventListener('keydown', onKey)
-    wide.addEventListener('change', onWide)
-    return () => { removeEventListener('keydown', onKey); wide.removeEventListener('change', onWide) }
+    return () => removeEventListener('keydown', onKey)
   }, [])
-  useEffect(() => {
-    document.body.style.overflow = menu ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
-  }, [menu])
   useEffect(() => {
     const move = (e) => { glow.current.style.transform = `translate(${e.clientX}px, ${e.clientY}px)` }
     addEventListener('pointermove', move)
@@ -135,7 +128,6 @@ export default function App() {
 
       <header className="nav">
         <a href="#top" className="brand" onClick={() => setMenu(false)}>{profile.brand}</a>
-        {menu && <div className="scrim" onClick={() => setMenu(false)} aria-hidden="true" />}
         <button
           type="button"
           className={menu ? 'menu-btn open' : 'menu-btn'}
