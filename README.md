@@ -1,13 +1,21 @@
-# Muneeswari P - Portfolio (React + Vite)
+# Muneeswari P | Portfolio
 
-## Run
-    npm install
-    npm run dev
+Personal portfolio of Muneeswari P, Software Developer (React, Laravel).
 
-## Edit your details
-Everything is in `src/data.js`. For a photo or CV, copy the file into `public/`
-and write its file name in `profile.photo` / `profile.cv`.
+🔗 **Live site:** https://muneeswari-dev.vercel.app
 
-## Publish
-    npm run build
-Upload the `dist` folder to Netlify, Vercel or any web host.
+## Built with
+- React
+- Vite
+- CSS
+- Deployed on Vercel
+
+## Run locally
+```bash
+npm install
+npm run dev
+```
+
+## Contact
+- GitHub: [P-Muneeswari](https://github.com/P-Muneeswari)
+- Email: muneeswari27042005@gmail.com
