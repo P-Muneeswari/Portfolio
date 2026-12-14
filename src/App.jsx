@@ -107,6 +107,12 @@ export default function App() {
   const timeline = useRef(null)
   const { scrollYProgress: drawn } = useScroll({ target: timeline, offset: ['start 75%', 'end 60%'] })
   const glow = useRef(null)
+  const [menu, setMenu] = useState(false)
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && setMenu(false)
+    addEventListener('keydown', onKey)
+    return () => removeEventListener('keydown', onKey)
+  }, [])
   useEffect(() => {
     const move = (e) => { glow.current.style.transform = `translate(${e.clientX}px, ${e.clientY}px)` }
     addEventListener('pointermove', move)
@@ -121,8 +127,18 @@ export default function App() {
       <div ref={glow} className="glow" aria-hidden="true" />
 
       <header className="nav">
-        <a href="#top" className="brand">{profile.brand}</a>
-        <nav aria-label="Main">
+        <a href="#top" className="brand" onClick={() => setMenu(false)}>{profile.brand}</a>
+        <button
+          type="button"
+          className={menu ? 'menu-btn open' : 'menu-btn'}
+          aria-label={menu ? 'Close menu' : 'Open menu'}
+          aria-expanded={menu}
+          aria-controls="main-nav"
+          onClick={() => setMenu((m) => !m)}
+        >
+          <span /><span /><span />
+        </button>
+        <nav id="main-nav" aria-label="Main" className={menu ? 'open' : ''} onClick={() => setMenu(false)}>
           <a href="#about">About</a>
           <a href="#work">Work</a>
           <a href="#skills">Skills</a>
